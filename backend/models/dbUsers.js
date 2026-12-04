@@ -49,7 +49,7 @@ const UserSchema = new Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 UserSchema.virtual("fullName").get(function () {

@@ -10,13 +10,12 @@ const catchAsync = require("../utils/catchAsync");
 const expressError = require("../utils/ExpressError");
 
 // MIDDLEWARES
-const { isLoggedIn, isNotManagement, isManagement } = require(path.join(
-  __dirname,
-  "../utils/middleware.js"
-));
+const { isLoggedIn, isNotManagement, isManagement } = require(
+  path.join(__dirname, "../utils/middleware.js"),
+);
 
 /* JOI Schema for Middleware */
-const { joiOrdersSchema, JoiOrderId } = require("../utils/joi_schema");
+const { joiOrdersSchema, joiOrderId } = require("../utils/joi_schema");
 
 const validateOrderSchema = (req, res, next) => {
   const { error } = joiOrdersSchema.validate(req.body);
@@ -29,7 +28,7 @@ const validateOrderSchema = (req, res, next) => {
 };
 
 const validateOrderIdSchema = (req, res, next) => {
-  const { error } = JoiOrderId.validate(req.body);
+  const { error } = joiOrderId.validate(req.body);
   if (error) {
     const err_msg = error.details.map((er) => er.message).join(",");
     throw new expressError(err_msg, 400); /* 400 stand for bad request */
@@ -43,71 +42,71 @@ router.get(
   "/",
   isLoggedIn,
   isNotManagement,
-  catchAsync(orderController.getOrders)
+  catchAsync(orderController.getOrders),
 );
 router.get(
   "/pending",
   isLoggedIn,
   isNotManagement,
-  catchAsync(orderController.getPendingOrders)
+  catchAsync(orderController.getPendingOrders),
 );
 router.post(
   "/new",
   isLoggedIn,
   isNotManagement,
   validateOrderSchema,
-  catchAsync(orderController.newOrder)
+  catchAsync(orderController.newOrder),
 );
 /* MANAGEMENT ROUTES */
 router.get(
   "/userOrders",
   isLoggedIn,
   isManagement,
-  catchAsync(orderController.getUserOrders)
+  catchAsync(orderController.getUserOrders),
 );
 router.get(
   "/allpending",
   isLoggedIn,
   isManagement,
-  catchAsync(orderController.pendingOrders)
+  catchAsync(orderController.pendingOrders),
 );
 router.patch(
   "/complete",
   isLoggedIn,
   isManagement,
   validateOrderIdSchema,
-  catchAsync(orderController.completeOrder)
+  catchAsync(orderController.completeOrder),
 );
 router.get(
   "/cancel/:date",
   isLoggedIn,
   isManagement,
-  catchAsync(orderController.showCancelledOrders)
+  catchAsync(orderController.showCancelledOrders),
 );
 router.patch(
   "/cancel",
   isLoggedIn,
   isManagement,
   validateOrderIdSchema,
-  catchAsync(orderController.cancelOrder)
+  catchAsync(orderController.cancelOrder),
 );
 router.get(
   "/allorders/:date",
   isLoggedIn,
   isManagement,
-  catchAsync(orderController.showAllOrders)
+  catchAsync(orderController.showAllOrders),
 );
 router.get(
   "/chart",
   isLoggedIn,
   isManagement,
-  catchAsync(orderController.chart)
+  catchAsync(orderController.chart),
 );
 router.get(
   "/chartcancel",
   isLoggedIn,
   isManagement,
-  catchAsync(orderController.chartcancel)
+  catchAsync(orderController.chartcancel),
 );
 
 module.exports = router;
