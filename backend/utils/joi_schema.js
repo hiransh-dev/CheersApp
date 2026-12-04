@@ -58,7 +58,7 @@ const joiOrdersSchema = Joi.object({
         id: Joi.string().required().escapeHTML(),
         quantity: Joi.number().min(1).max(100).positive().required(),
         price: Joi.number(),
-      })
+      }),
     ),
     tableNo: Joi.number().min(0).max(999).positive().required(),
   }).required(),
