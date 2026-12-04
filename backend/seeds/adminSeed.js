@@ -15,6 +15,8 @@ db_function().catch((err) => {
 
 const passportLocalMongoose = require("passport-local-mongoose");
 
+// const User = require("../models/dbUsers");
+
 // FETCH FROM DOT ENV
 const dotenv = require("dotenv");
 dotenv.config();
@@ -22,7 +24,7 @@ const adminUsername = process.env.ADMIN_USERNAME;
 const adminPassword = process.env.ADMIN_PASSWORD;
 
 // CREATE DB ADMIN USER SCHEMA
-const adminSchema = new mongoose.Schema(
+const UserSchema = new mongoose.Schema(
   {
     username: {
       type: String,
@@ -39,27 +41,40 @@ const adminSchema = new mongoose.Schema(
   },
 );
 
-adminSchema.plugin(passportLocalMongoose);
-const AdminUser = mongoose.model("AdminUser", adminSchema);
+UserSchema.plugin(passportLocalMongoose);
+const User = mongoose.model("User", UserSchema);
 
 // CREATE ADMIN ACCOUNT
-console.log("Attempting to create an Admin Account");
-const adminAccount = {
-  username: adminUsername,
-  isAdmin: true,
-};
-
-try {
-  async function createAdminAccount() {
-    const adminAccountVar = await AdminUser.register(
-      adminAccount,
-      adminPassword,
+const createAdmin = async () => {
+  if (!adminUsername || !adminPassword) {
+    console.error(
+      "Missing ADMIN_USERNAME or ADMIN_PASSWORD environment variables.",
     );
+    process.exitCode = 1;
+    return;
   }
-  createAdminAccount().then(() => {
-    console.log("Admin Account created");
-    mongoose.connection.close();
-  });
-} catch (e) {
-  console.log(e);
-}
+
+  try {
+    const ifAdmin = await User.exists({ isAdmin: true });
+
+    if (ifAdmin) {
+      console.log("Admin account already exists. Skipping.");
+      return;
+    }
+
+    console.log("Attempting to create an Admin Account...");
+    const adminAccount = new User({
+      username: adminUsername,
+      isAdmin: true,
+    });
+
+    await User.register(adminAccount, adminPassword);
+    console.log("Admin Account created.");
+  } catch (e) {
+    console.error("Failed to create admin account:", e);
+    process.exitCode = 1;
+  } finally {
+    await mongoose.connection.close();
+  }
+};
+createAdmin();
