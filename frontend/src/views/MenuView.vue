@@ -1,125 +1,41 @@
 <template>
   <div class="desktop_container w-100">
     <!-- HEADER CARDS: SEARCH, SELECT SEATING etc -->
-    <AppHeaderCards>
-      <!-- SET-CATEGORY, HEADER CARD-->
-      <v-row no-gutters>
-        <v-col cols="4">
-          <RouterLink
-            :to="{ name: 'menu', params: { category: 'drinks' } }"
-            class="router_link_decoration"
-          >
-            <v-card class="mx-1 mb-2 pa-4 bg-black d-flex justify-center align-center" rounded="lg">
-              <v-icon icon="mdi-glass-mug-variant" size="x-large"></v-icon>
-            </v-card>
-          </RouterLink>
-        </v-col>
-        <v-col cols="4">
-          <RouterLink
-            :to="{ name: 'menu', params: { category: 'food' } }"
-            class="router_link_decoration"
-          >
-            <v-card class="mx-1 mb-2 pa-4 bg-black d-flex justify-center align-center" rounded="lg">
-              <v-icon icon="mdi-hamburger" size="x-large"></v-icon>
-            </v-card>
-          </RouterLink>
-        </v-col>
-        <v-col cols="4">
-          <RouterLink
-            :to="{ name: 'menu', params: { category: 'softdrinks' } }"
-            class="router_link_decoration"
-          >
-            <v-card class="mx-1 mb-2 pa-4 bg-black d-flex justify-center align-center" rounded="lg">
-              <v-icon icon="mdi-beer" size="x-large"></v-icon>
-            </v-card>
-          </RouterLink>
-        </v-col>
-      </v-row>
-      <!-- SET-SUBCATEGORY, HEADER CARD-->
-      <v-card
-        v-if="this.$route.params.category === 'drinks'"
-        class="bg-grey-darken-4 my-2 pa-2 text-center desktop_container"
-        rounded="lg"
-        elevation="6"
+    <!-- <AppHeaderCards> </AppHeaderCards> -->
+    <!-- SET SUB CATEGORY, HEADER CARD-->
+    <div v-if="this.$route.params.category === 'drinks'">
+      <v-chip
+        :key="subType"
+        class="mx-1 my-1"
+        size="x-large"
+        @click="selectedSubCategory(subType)"
+        :color="setSubCategory === '' ? '#F8BBD0' : undefined"
+        :variant="setSubCategory === '' ? 'flat' : 'outlined'"
+        elevation="3"
       >
-        <v-card-title class="site_font text-white"> What would you like to drink? </v-card-title>
-        <v-btn
-          v-if="setSubCategory !== ''"
-          class="bg-black site_font"
-          size="x-large"
-          rounded="lg"
-          @click="dialogCategory = true"
-          block
-        >
-          {{ setSubCategory }}
-        </v-btn>
-        <v-btn
-          v-else
-          class="bg-black site_font"
-          size="x-large"
-          rounded="lg"
-          @click="dialogCategory = true"
-          block
-        >
-          Select Category
-        </v-btn>
-      </v-card>
-    </AppHeaderCards>
-
-    <!-- CATEGORY DIALOG WINDOW -->
-    <v-dialog
-      v-model="dialogCategory"
-      class="bg-grey-lighten-2"
-      fullscreen
-      :scrim="false"
-      transition="dialog-bottom-transition"
-    >
-      <v-card class="container">
-        <v-toolbar class="bg-black" dark>
-          <v-toolbar-title class="site_font">Category</v-toolbar-title>
-          <v-spacer></v-spacer>
-          <v-toolbar-items>
-            <v-btn variant="text" @click="dialogCategory = false"> Save </v-btn>
-          </v-toolbar-items>
-        </v-toolbar>
-        <label class="site_font text-h4 text-center my-5 mx-5">What would you like to drink?</label>
-        <div class="desktop_container w-100">
-          <v-list>
-            <v-list-item v-for="subType of subcategory" :key="subType">
-              <v-btn
-                @click="selectedSubCategory(subType)"
-                class="bg-black w-100 site_font btn_font"
-                size="x-large"
-                rounded="lg"
-                elevation="0"
-              >
-                {{ subType }}
-              </v-btn>
-            </v-list-item>
-            <v-list-item>
-              <v-btn
-                @click="selectedSubCategory()"
-                class="bg-yellow-darken-3 w-100 site_font btn_font"
-                size="x-large"
-                rounded="lg"
-                elevation="0"
-              >
-                Anything
-              </v-btn>
-            </v-list-item>
-          </v-list>
-        </div>
-      </v-card>
-    </v-dialog>
-
+        All
+      </v-chip>
+      <v-chip
+        v-for="subType of subcategory"
+        :key="subType"
+        class="mx-1 my-1"
+        size="x-large"
+        :color="setSubCategory === subType ? '#F8BBD0' : undefined"
+        :variant="setSubCategory === subType ? 'flat' : 'outlined'"
+        @click="selectedSubCategory(subType)"
+        elevation="3"
+      >
+        {{ subType }}
+      </v-chip>
+    </div>
     <!-- MENU PANELS -->
-    <v-expansion-panels class="my-4">
+    <v-expansion-panels class="my-4" v-model="openPanel">
       <v-expansion-panel
-        class="bg-grey-lighten-1"
         v-for="menuItem of cartStore.menuItems"
         :key="menuItem._id"
+        :value="menuItem._id"
         rounded="lg"
-        elevation="6"
+        elevation="3"
       >
         <v-badge
           icon="mdi-exclamation-thick"
@@ -130,25 +46,27 @@
         >
         </v-badge>
         <v-badge
-          color="blue-darken-3"
+          color="#1E162B"
           class="w-100 mb-4"
           style="position: absolute"
           v-if="menuItem.quantity !== 0 && menuItem.outofstock === false"
           :content="menuItem.quantity"
+          elevation="6"
         >
         </v-badge>
-        <v-expansion-panel-title>
+        <v-expansion-panel-title :color="openPanel === menuItem._id ? '#FFF0F4' : undefined">
           <div class="w-100 d-flex flex-row justify-space-between align-center">
             <div class="d-flex flex-column w-75">
-              <label class="text-h6 site_font">{{ menuItem.title }}</label>
-              <label class="mt-2 text-grey site_font">{{ menuItem.desc }}</label>
-              <div>
-                <v-chip class="mt-2" color="" v-if="setSubCategory === '' && menuItem.subcategory">
+              <label class="text-h6 site_font align-center d-flex">
+                <span class="font-weight-bold">{{ menuItem.title }}</span>
+                <v-chip class="mx-2" color="" v-if="setSubCategory === '' && menuItem.subcategory">
                   {{ menuItem.subcategory }}
                 </v-chip>
-              </div>
+              </label>
+              <label class="mt-2 site_font">{{ menuItem.desc }}</label>
+              <div></div>
             </div>
-            <label class="price_font site_font mx-2" style="flex-wrap: nowrap"
+            <label class="text-h6 site_font mx-2" style="flex-wrap: nowrap"
               >£ {{ menuItem.price }}</label
             >
           </div>
@@ -158,15 +76,23 @@
             <label>Out of Stock!</label>
           </v-card>
         </v-expansion-panel-text>
+
         <v-expansion-panel-text v-if="menuItem.outofstock === false">
           <v-card class="d-flex flex-row align-center justify-end bg-transparent" elevation="0">
-            <v-btn class="ma-2 bg-red" @click="removingFromCart(menuItem._id)" elevation="4" icon>
-              <v-icon>mdi-minus-thick</v-icon>
-            </v-btn>
-            <label class="mx-2 text-h6 site_font">{{ menuItem.quantity }}</label>
-            <v-btn class="ma-2 bg-green" @click="addingToCart(menuItem._id)" elevation="4" icon>
-              <v-icon>mdi-plus-thick</v-icon>
-            </v-btn>
+            <v-chip class="mx-1 my-1" size="x-large" v-if="menuItem.quantity === 0">
+              <v-btn class="ma-2" variant="plain" @click="addingToCart(menuItem._id)" icon>
+                <v-icon>mdi-plus</v-icon> Add
+              </v-btn>
+            </v-chip>
+            <v-chip class="mx-1 my-1" v-else size="x-large">
+              <v-btn variant="plain" @click="removingFromCart(menuItem._id)" icon>
+                <v-icon color="red">mdi-minus</v-icon>
+              </v-btn>
+              <label class="text-h6 site_font">{{ menuItem.quantity }}</label>
+              <v-btn variant="plain" @click="addingToCart(menuItem._id)" icon>
+                <v-icon color="green">mdi-plus</v-icon>
+              </v-btn>
+            </v-chip>
           </v-card>
         </v-expansion-panel-text>
       </v-expansion-panel>
@@ -175,7 +101,7 @@
 </template>
 
 <script>
-import AppHeaderCards from "@/components/AppHeaderCards.vue";
+// import AppHeaderCards from "@/components/AppHeaderCards.vue";
 import { mapStores } from "pinia";
 import useCartStore from "@/stores/cart";
 
@@ -187,7 +113,9 @@ export default {
       subcategory: ["Beers", "World Beers", "Ale", "Whiskey", "Vodka", "Rum"],
       setSubCategory: "",
       dialogCategory: false,
-      category: this.$route.params.category
+      category: this.$route.params.category,
+      subType: "",
+      openPanel: ""
     };
   },
   methods: {
@@ -210,7 +138,8 @@ export default {
     },
     removingFromCart(id) {
       this.cartStore.removeFromCart(id);
-    }
+    },
+    checkPanelBadge() {}
   },
   computed: {
     ...mapStores(useCartStore)
@@ -226,7 +155,7 @@ export default {
     }
   },
   components: {
-    AppHeaderCards
+    // AppHeaderCards
   }
 };
 </script>

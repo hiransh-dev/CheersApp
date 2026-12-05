@@ -1,36 +1,36 @@
 <template>
-  <v-app-bar class="navbar bg-black" elevation="4">
-    <v-app-bar-title>
-      <RouterLink v-show="!scrollValue" to="/" class="router_link_decoration text-white"
-        >Cheers!
-      </RouterLink>
-    </v-app-bar-title>
-    <v-card
-      v-if="!screenSmall"
-      style="margin-right: 1rem"
-      class="bg-black d-flex justify-end align-center"
-      elevation="0"
-    >
-      <v-btn class="bg-transparent ma-1" @click="pageStore.dialogCart = true" elevation="0" icon>
-        <v-icon>mdi-cart-outline</v-icon>
-      </v-btn>
-      <v-btn class="bg-transparent ma-1" @click="pageStore.dialogOrders = true" elevation="0" icon>
-        <v-icon>mdi-format-list-bulleted</v-icon>
-      </v-btn>
-      <v-btn rounded="lg" :class="navbarBtnColorAcc" @click="pageStore.dialogAuth = true">
-        {{ accountName }}
-      </v-btn>
-    </v-card>
-    <v-card class="bg-transparent d-flex justify-end" v-else elevation="0">
-      <v-btn v-show="!fullscreenMenu" @click.prevent="burgerClicked" icon>
-        <v-icon>mdi-menu</v-icon>
-      </v-btn>
-      <v-btn v-show="fullscreenMenu" @click.prevent="burgerClicked" icon>
-        <v-icon>mdi-close</v-icon>
-      </v-btn>
-    </v-card>
+  <v-app-bar color="transparent" flat height="80">
+    <div class="navbar_inner floating_pill d-flex align-center pl-6 pr-2 py-1">
+      <v-app-bar-title>
+        <RouterLink v-show="!scrollValue" to="/" class="router_link_decoration title_text"
+          >Cheers!
+        </RouterLink>
+      </v-app-bar-title>
+      <v-card
+        v-if="!screenSmall"
+        class="bg-transparent d-flex d-flex align-center ml-auto"
+        elevation="0"
+      >
+        <v-btn class="ma-1" @click="pageStore.dialogCart = true" elevation="0" icon>
+          <v-icon>mdi-cart-outline</v-icon>
+        </v-btn>
+        <v-btn class="ma-1" @click="pageStore.dialogOrders = true" elevation="0" icon>
+          <v-icon>mdi-format-list-bulleted</v-icon>
+        </v-btn>
+        <v-btn rounded="lg" :class="navbarBtnColorAcc" @click="pageStore.dialogAuth = true">
+          {{ accountName }}
+        </v-btn>
+      </v-card>
+      <v-card class="bg-transparent d-flex align-center ml-auto" v-else elevation="0">
+        <v-btn v-show="!fullscreenMenu" @click.prevent="burgerClicked" icon>
+          <v-icon>mdi-menu</v-icon>
+        </v-btn>
+        <v-btn v-show="fullscreenMenu" @click.prevent="burgerClicked" icon>
+          <v-icon>mdi-close</v-icon>
+        </v-btn>
+      </v-card>
+    </div>
   </v-app-bar>
-
   <v-navigation-drawer
     class="fullscreen w-75 bg-grey-lighten-2"
     v-model="fullscreenMenu"
@@ -206,11 +206,25 @@ export default {
 .fullscreen {
   height: 80vh;
 }
-.navbar {
-  height: 5rem;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+.title_text {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.02em;
+  color: #2c1810; /* Deep espresso brown from the mockup */
+}
+.navbar_inner {
+  width: calc(100% - 2rem); /* prevents touching screen edges on small phones */
+  max-width: 30rem;
+  margin-inline: auto !important;
+}
+.floating_pill {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 187, 208, 0.35) 100%);
+  backdrop-filter: blur(12px);
+  border-radius: 9999px;
+  border: 1px solid rgba(234, 128, 252, 0.35);
+  box-shadow: 0 4px 12px rgba(30, 22, 43, 0.08), 0 12px 28px -6px rgba(234, 128, 252, 0.2);
 }
 .logo_img {
   height: 3rem;

@@ -1,16 +1,31 @@
 <template>
-  <div class="sticky ma-2">
-    <v-slide-x-reverse-transition>
-      <v-badge
-        color="blue-darken-3"
-        v-if="cartStore.totalItemsCounter !== 0"
-        :content="cartStore.totalItemsCounter"
-      >
-        <v-btn class="bg-green-darken-4" @click="pageStore.dialogCart = true" size="x-large" icon>
+  <div class="sticky my-4 pa-2 desktop_container w-100 d-flex flex-column">
+    <v-slide-y-reverse-transition>
+      <!-- <v-btn class="bg-green-darken-4" @click="pageStore.dialogCart = true" size="x-large" icon>
           <v-icon>mdi-cart</v-icon>
-        </v-btn>
-      </v-badge>
-    </v-slide-x-reverse-transition>
+        </v-btn> -->
+      <v-btn
+        block
+        class="site_font btn_font px-5"
+        rounded="lg"
+        size="x-large"
+        color="#1E162B"
+        @click="pageStore.dialogCart = true"
+        v-if="cartStore.totalItemsCounter !== 0"
+      >
+        <div class="d-flex justify-space-between align-center w-100">
+          <span class="d-flex align-center">
+            {{ cartStore.totalItemsCounter }} Items
+            <v-icon>mdi-circle-small</v-icon>
+            £ {{ cartStore.cartTotal }}
+          </span>
+          <span>
+            <v-icon>mdi-cart-outline</v-icon>
+            VIEW ORDER
+          </span>
+        </div>
+      </v-btn>
+    </v-slide-y-reverse-transition>
   </div>
   <!-- CART DIALOG WINDOW -->
   <v-dialog
@@ -19,7 +34,7 @@
     :scrim="false"
     transition="dialog-bottom-transition"
   >
-    <v-card class="container">
+    <v-card class="container d-flex flex-column h-100">
       <v-toolbar class="bg-green-darken-4" dark>
         <v-toolbar-title class="site_font">Cart</v-toolbar-title>
         <v-spacer></v-spacer>
@@ -90,8 +105,12 @@
             </div>
           </v-expansion-panel>
         </v-expansion-panels>
-        <label class="ma-2 text-h4 float-right site_font">Total: £ {{ cartStore.cartTotal }}</label>
-        <div class="ma-2 mb-5">
+        <label class="ma-2 text-h6 float-right site_font"
+          >{{ cartStore.totalItemsCounter }} Items
+          <v-icon>mdi-circle-small</v-icon>
+          Total: £ {{ cartStore.cartTotal }}</label
+        >
+        <div class="sticky my-4 pa-2 desktop_container w-100 d-flex flex-column">
           <v-btn
             @click="checkout()"
             class="bg-blue-darken-3 w-100 site_font btn_font"
@@ -173,4 +192,8 @@ export default {
 };
 </script>
 
-<style scoped></style>
+<style scoped>
+:deep(.v-btn__content) {
+  width: 100%;
+}
+</style>

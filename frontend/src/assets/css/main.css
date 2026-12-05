@@ -1,11 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 main {
   min-height: 100vh;
+  background-color: #faf4f6;
 }
 .container {
   width: 100%;
-  padding-left: 0.4rem;
-  padding-right: 0.4rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
   padding-bottom: 5rem;
   display: flex;
   flex-direction: column;
@@ -28,12 +30,12 @@ main {
 }
 .sticky {
   position: fixed;
-  right: 0;
   bottom: 0;
   z-index: 100;
 }
 @media only screen and (min-width: 768px) {
   .desktop_container {
     max-width: 30rem;
+    /* background-color: white; */
   }
 }
